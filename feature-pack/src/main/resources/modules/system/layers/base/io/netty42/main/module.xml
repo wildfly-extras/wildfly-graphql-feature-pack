@@ -1,0 +1,44 @@
+<!--
+  ~ Copyright 2025 Red Hat, Inc.
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~   http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<!-- Vert.x 5 requires Netty 4.2, while WildFly provides Netty 4.1 as io.netty,
+     so Netty 4.2 is bundled here under a distinct module name -->
+<module xmlns="urn:jboss:module:1.9" name="io.netty42">
+
+    <resources>
+        <artifact name="${io.netty:netty-common}"/>
+        <artifact name="${io.netty:netty-buffer}"/>
+        <artifact name="${io.netty:netty-transport}"/>
+        <artifact name="${io.netty:netty-resolver}"/>
+        <artifact name="${io.netty:netty-resolver-dns}"/>
+        <artifact name="${io.netty:netty-codec-base}"/>
+        <artifact name="${io.netty:netty-codec-socks}"/>
+        <artifact name="${io.netty:netty-codec-http}"/>
+        <artifact name="${io.netty:netty-codec-http2}"/>
+        <artifact name="${io.netty:netty-codec-http3}"/>
+        <artifact name="${io.netty:netty-codec-classes-quic}"/>
+        <artifact name="${io.netty:netty-handler}"/>
+        <artifact name="${io.netty:netty-handler-proxy}"/>
+    </resources>
+
+    <dependencies>
+        <module name="java.base"/>
+        <module name="java.logging"/>
+        <module name="java.management"/>
+        <module name="java.xml"/>
+        <module name="jdk.unsupported"/>
+    </dependencies>
+</module>

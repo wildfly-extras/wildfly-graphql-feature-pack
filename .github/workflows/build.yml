@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        java: [17, 21]
+        java: [25]
     name: build with jdk ${{matrix.java}}
 
     steps:
@@ -41,29 +41,3 @@ jobs:
         run: |
           export MAVEN_OPTS="--add-exports=java.xml/com.sun.org.apache.xerces.internal.parsers=ALL-UNNAMED --add-exports=java.xml/com.sun.org.apache.xerces.internal.util=ALL-UNNAMED" # needed for JDK 16+ only
           mvn -B install
-
-  older-wildfly:
-# comment-out the following line when this FP branch supports only one WF version and thus testing with older WF builds isn't needed
-#    if: false
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        wildfly: [36.0.1.Final, 37.0.1.Final, 38.0.1.Final]
-    name: build with wildfly ${{matrix.wildfly}}
-
-    steps:
-      - uses: actions/checkout@v4
-        name: checkout
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          java-version: 17
-          cache: 'maven'
-          distribution: 'temurin'
-
-      - name: build
-        run: mvn -B install
-
-      - name: test with an older wildfly version
-        run: mvn -B test -Dversion.org.wildfly=${{matrix.wildfly}} -pl testsuite/integration,testsuite/server-tck,quickstart

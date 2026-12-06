@@ -18,12 +18,12 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
     <parent>
         <artifactId>wildfly-microprofile-graphql-testsuite</artifactId>
         <groupId>org.wildfly.extras.graphql</groupId>
-        <version>2.8.1.Final-SNAPSHOT</version>
+        <version>3.0.0.Final-SNAPSHOT</version>
     </parent>
-    <modelVersion>4.0.0</modelVersion>
 
     <artifactId>wildfly-microprofile-graphql-tck</artifactId>
     <name>WildFly MicroProfile GraphQL - Server TCK</name>
@@ -154,6 +154,14 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.6</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.apache.maven.surefire</groupId>
+                        <artifactId>surefire-testng</artifactId>
+                        <version>3.5.6</version>
+                    </dependency>
+                </dependencies>
                 <configuration>
                     <dependenciesToScan>
                         <dependency>org.eclipse.microprofile.graphql:microprofile-graphql-server-tck</dependency> <!-- 1.1-SNAPSHOT -->

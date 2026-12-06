@@ -13,7 +13,7 @@ import org.jboss.shrinkwrap.api.spec.WebArchive;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
-import jakarta.json.JsonObject;
+import tools.jackson.databind.node.ObjectNode;
 import java.util.concurrent.ExecutionException;
 
 import static io.smallrye.graphql.client.core.Document.document;
@@ -52,11 +52,11 @@ public class DynamicClientInsideVMTestCase {
                             field("simple2",
                                     field("string"),
                                     field("integer"))));
-            JsonObject data = client.executeSync(document).getData();
-            assertEquals("asdf", data.getJsonObject("simple").getString("string"));
-            assertEquals(30, data.getJsonObject("simple").getInt("integer"));
-            assertEquals("asdfgh", data.getJsonObject("simple2").getString("string"));
-            assertEquals(31, data.getJsonObject("simple2").getInt("integer"));
+            ObjectNode data = client.executeSync(document).getData();
+            assertEquals("asdf", data.get("simple").get("string").asString());
+            assertEquals(30, data.get("simple").get("integer").asInt());
+            assertEquals("asdfgh", data.get("simple2").get("string").asString());
+            assertEquals(31, data.get("simple2").get("integer").asInt());
         }
     }
 

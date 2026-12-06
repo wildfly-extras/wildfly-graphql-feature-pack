@@ -17,7 +17,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import jakarta.inject.Inject;
-import jakarta.json.JsonObject;
+import tools.jackson.databind.node.ObjectNode;
 import java.lang.reflect.Field;
 import java.util.concurrent.ExecutionException;
 
@@ -45,8 +45,8 @@ public class NamedDynamicClientInjectionTestCase {
                                 "dummy/mp-graphql/header/My-Custom-Header=Header-Value"),
                         "microprofile-config.properties")
                 // FIXME: how to avoid requiring the deployment to add 'io.smallrye.graphql.client.common meta-inf' explicitly here?
-                // io.vertx.core is needed because we use MultiMap in the test code
-                .addAsManifestResource(new StringAsset("Dependencies: io.vertx.core, io.smallrye.graphql.client.vertx services, io.smallrye.graphql.client.common meta-inf\n"), "MANIFEST.MF");
+                // io.vertx5.core is needed because we use MultiMap in the test code
+                .addAsManifestResource(new StringAsset("Dependencies: io.vertx5.core, io.smallrye.graphql.client.vertx services, io.smallrye.graphql.client.common meta-inf\n"), "MANIFEST.MF");
     }
 
     @Inject
@@ -64,11 +64,11 @@ public class NamedDynamicClientInjectionTestCase {
                         field("simple2",
                                 field("string"),
                                 field("integer"))));
-        JsonObject data = client.executeSync(document).getData();
-        assertEquals("asdf", data.getJsonObject("simple").getString("string"));
-        assertEquals(30, data.getJsonObject("simple").getInt("integer"));
-        assertEquals("asdfgh", data.getJsonObject("simple2").getString("string"));
-        assertEquals(31, data.getJsonObject("simple2").getInt("integer"));
+        ObjectNode data = client.executeSync(document).getData();
+        assertEquals("asdf", data.get("simple").get("string").asString());
+        assertEquals(30, data.get("simple").get("integer").asInt());
+        assertEquals("asdfgh", data.get("simple2").get("string").asString());
+        assertEquals(31, data.get("simple2").get("integer").asInt());
     }
 
     // check that the injected client instance passes the HTTP header that was requested in the configuration

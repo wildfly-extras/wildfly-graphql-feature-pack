@@ -21,7 +21,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
-import jakarta.json.JsonObject;
+import tools.jackson.databind.node.ObjectNode;
 import java.net.URL;
 import java.time.Duration;
 import java.util.Collections;
@@ -36,7 +36,7 @@ import static io.smallrye.graphql.client.core.Operation.operation;
 import static io.smallrye.graphql.client.core.Variable.var;
 import static io.smallrye.graphql.client.core.Variable.vars;
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 @RunWith(Arquillian.class)
 @RunAsClient
@@ -72,9 +72,9 @@ public class DynamicClientOutsideVMTestCase {
                 operation(field("simple",
                                 field("string"),
                                 field("integer"))));
-        JsonObject data = client.executeSync(document).getData();
-        assertEquals("asdf", data.getJsonObject("simple").getString("string"));
-        assertEquals(30, data.getJsonObject("simple").getInt("integer"));
+        ObjectNode data = client.executeSync(document).getData();
+        assertEquals("asdf", data.get("simple").get("string").asString());
+        assertEquals(30, data.get("simple").get("integer").asInt());
     }
 
     @Test
@@ -86,11 +86,11 @@ public class DynamicClientOutsideVMTestCase {
                         field("simple2",
                                 field("string"),
                                 field("integer"))));
-        JsonObject data = client.executeSync(document).getData();
-        assertEquals("asdf", data.getJsonObject("simple").getString("string"));
-        assertEquals(30, data.getJsonObject("simple").getInt("integer"));
-        assertEquals("asdfgh", data.getJsonObject("simple2").getString("string"));
-        assertEquals(31, data.getJsonObject("simple2").getInt("integer"));
+        ObjectNode data = client.executeSync(document).getData();
+        assertEquals("asdf", data.get("simple").get("string").asString());
+        assertEquals(30, data.get("simple").get("integer").asInt());
+        assertEquals("asdfgh", data.get("simple2").get("string").asString());
+        assertEquals(31, data.get("simple2").get("integer").asInt());
     }
 
     @Test
@@ -102,9 +102,9 @@ public class DynamicClientOutsideVMTestCase {
                 operation("OP2",
                         field("simple2",
                                 field("string"))));
-        JsonObject data = client.executeSync(document, "OP1").getData();
-        assertEquals("asdf", data.getJsonObject("simple").getString("string"));
-        assertNull(data.getJsonObject("simple2"));
+        ObjectNode data = client.executeSync(document, "OP1").getData();
+        assertEquals("asdf", data.get("simple").get("string").asString());
+        assertTrue(data.get("simple2") == null || data.get("simple2").isNull());
     }
 
     @Test
@@ -113,10 +113,10 @@ public class DynamicClientOutsideVMTestCase {
                 operation(field("simple",
                                 field("string"),
                                 field("integer"))));
-        JsonObject data = client.executeAsync(document)
+        ObjectNode data = client.executeAsync(document)
                 .await().atMost(Duration.ofSeconds(30)).getData();
-        assertEquals("asdf", data.getJsonObject("simple").getString("string"));
-        assertEquals(30, data.getJsonObject("simple").getInt("integer"));
+        assertEquals("asdf", data.get("simple").get("string").asString());
+        assertEquals(30, data.get("simple").get("integer").asInt());
     }
 
     @Test
@@ -126,8 +126,8 @@ public class DynamicClientOutsideVMTestCase {
                                 args(arg("number", 12)),
                                 field("integer"))));
         Response response = client.executeSync(document);
-        JsonObject data = response.getData();
-        assertEquals(12, data.getJsonObject("queryWithArgument").getInt("integer"));
+        ObjectNode data = response.getData();
+        assertEquals(12, data.get("queryWithArgument").get("integer").asInt());
     }
 
     @Test
@@ -140,8 +140,8 @@ public class DynamicClientOutsideVMTestCase {
                           args(arg("number", number)),
                           field("integer"))));
         Response response = client.executeSync(document, Collections.singletonMap("number", 555));
-        JsonObject data = response.getData();
-        assertEquals(555, data.getJsonObject("queryWithArgument").getInt("integer"));
+        ObjectNode data = response.getData();
+        assertEquals(555, data.get("queryWithArgument").get("integer").asInt());
     }
 
     @Test
@@ -161,8 +161,9 @@ public class DynamicClientOutsideVMTestCase {
         for(int i = 10; i < 20; i++) {
             assertEquals(i, responses.get(i-10)
                     .getData()
-                    .getJsonObject("dummies")
-                    .getInt("integer")
+                    .get("dummies")
+                    .get("integer")
+                    .asInt()
             );
         }
     }
