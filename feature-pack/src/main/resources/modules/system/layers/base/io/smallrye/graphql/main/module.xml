@@ -26,6 +26,7 @@
         <artifact name="${io.smallrye:smallrye-graphql-servlet}"/>
         <artifact name="${io.smallrye:smallrye-graphql-schema-model}"/>
         <artifact name="${io.smallrye:smallrye-graphql-schema-builder}"/>
+        <artifact name="${io.smallrye:smallrye-graphql-jackson-jsonb-compat}"/>
         <artifact name="${com.graphql-java:graphql-java}"/>
         <artifact name="${com.graphql-java:java-dataloader}"/>
         <artifact name="${com.apollographql.federation:federation-graphql-java-support}"/>
@@ -43,6 +44,9 @@
         <module name="io.smallrye.reactive.mutiny" export="true"/>
         <module name="io.smallrye.reactive.mutiny.zero-flow-adapters" export="true"/>
         <module name="org.reactivestreams" export="true"/>
+
+        <module name="tools.jackson.databind" export="true" services="import"/>
+        <module name="com.fasterxml.jackson.core.jackson-annotations"/>
 
         <module name="org.jboss.weld.api"/>
         <module name="org.jboss.weld.core"/>

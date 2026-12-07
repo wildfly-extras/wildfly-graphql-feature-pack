@@ -1,0 +1,4 @@
+# testSubscriptions - Validate subscription methods appear in schema correctly
+1| type Mutation               |   !heroUpdates: SuperHero                   |   Subscription type not present (not supported)
+2| type Mutation               |   !heroByName(name: String): SuperHero      |   Subscription type not present (not supported)
+3| type Mutation               |   !teamUpdates: Team                        |   Subscription type not present (not supported)

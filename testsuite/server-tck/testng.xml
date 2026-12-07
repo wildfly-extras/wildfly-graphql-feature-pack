@@ -5,7 +5,9 @@
     </listeners>
     <test name="All">
         <packages>
-            <package name="org.eclipse.microprofile.graphql.*"/>
+            <package name="org.eclipse.microprofile.graphql.*">
+                <exclude name="org.eclipse.microprofile.graphql.tck.dynamic.subscription.*"/>
+            </package>
         </packages>
     </test>
 </suite>

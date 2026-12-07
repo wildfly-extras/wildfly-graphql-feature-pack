@@ -1,5 +1,6 @@
 package org.wildfly.extras.graphql.tck;
 
+import jakarta.json.JsonValue;
 import org.eclipse.microprofile.graphql.tck.dynamic.ExecutionDynamicTest;
 import org.eclipse.microprofile.graphql.tck.dynamic.SchemaDynamicValidityTest;
 import org.jboss.logging.Logger;
@@ -290,12 +291,17 @@ public class TestInterceptor extends TestListenerAdapter {
         return line.trim().startsWith(COMMENT);
     }
 
-    private JsonObject toJsonObject(String jsonString) {
+    private Map<String, Object> toJsonObject(String jsonString) {
         if (jsonString == null || jsonString.isEmpty()) {
             return null;
         }
         try (JsonReader jsonReader = Json.createReader(new StringReader(jsonString))) {
-            return jsonReader.readObject();
+            JsonObject jsonObject = jsonReader.readObject();
+            Map<String, Object> map = new HashMap<>();
+            for (Map.Entry<String, JsonValue> entry : jsonObject.entrySet()) {
+                map.put(entry.getKey(), entry.getValue().toString());
+            }
+            return map;
         }
     }
 

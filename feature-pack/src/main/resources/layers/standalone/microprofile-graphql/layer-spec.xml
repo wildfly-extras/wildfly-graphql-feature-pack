@@ -38,5 +38,9 @@
         <package name="io.smallrye.graphql.client.common"/>
         <package name="io.smallrye.graphql.client.vertx"/>
         <package name="io.smallrye.graphql.client.api"/>
+        <package name="tools.jackson.core"/>
+        <package name="tools.jackson.databind"/>
+        <package name="io.vertx5.core"/>
+        <package name="io.netty42"/>
     </packages>
 </layer-spec>
